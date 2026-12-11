@@ -39,7 +39,7 @@ jobs:
           cd epg
           for site in tataplay.com dishtv.in airtelxstream.in; do
             echo "=== $site"
-            timeout 300 npx tsx scripts/commands/epg/grab.ts --channels="../test/$site.channels.xml" \
+            timeout 300 npm run grab --silent -- --channels="../test/$site.channels.xml" \
               --output="../test/$site.xml" --days=1 --maxConnections=5 --timeout=20000 || echo "  $site failed or timed out"
           done
 
