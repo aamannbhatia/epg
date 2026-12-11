@@ -18,7 +18,7 @@ run_site() {   # run_site <channels file> <output file>
   limit=$(left); (( limit > 3600 )) && limit=3600
   if (( limit < 120 )); then echo "  no time left, skipping $(basename "$file")"; return; fi
   echo "== $(basename "$file")  ($(grep -c '<channel ' "$file") channels, limit ${limit}s)"
-  ( cd "$EPG" && timeout "$limit" npx tsx scripts/commands/epg/grab.ts \
+  ( cd "$EPG" && timeout "$limit" npm run grab --silent -- \
       --channels="$file" --output="$out" --days="$DAYS" \
       --maxConnections=8 --timeout=20000 ) || echo "  finished with errors or timed out"
   if [ -s "$out" ]; then
